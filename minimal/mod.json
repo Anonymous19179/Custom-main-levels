@@ -1,17 +1,28 @@
 {
-	"geode": "{{ geode }}",
-	"gd": {
-		"win": "2.2091",
-		"android": "2.2091",
-		"mac": "2.2091",
-		"ios": "2.2091"
-	},
-	"id": "{{ id }}",
-	"name": "{{ name }}",
-	"version": "{{ version }}",
-	"developer": "{{ developer }}",
-	"description": "{{ description }}",
-	"dependencies": {
-		"geode.node-ids": ">=v1.23.3"
-	}
+    "geode": "6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091"
+    },
+    "id": "elgeometryco036.custom-main-levels",
+    "name": "Custom Main Levels",
+    "version": "v1.1.0",
+    "developer": "ElGeometryco036",
+    "description": "Convierte niveles del editor en Main Levels con la ID que elijas.",
+    "dependencies": [
+        {
+            "id": "geode.node-ids",
+            "version": ">=1.24.0",
+            "importance": "required"
+        }
+    ],
+    "settings": {
+        "level-order": {
+            "name": "Orden de Main Levels",
+            "description": "IDs separados por comas. Oficiales: 1 al 22. The Tower: -2. Coming Soon: -1.",
+            "type": "string",
+            "default": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, -2, -1"
+        }
+    }
 }
+
