@@ -14,11 +14,12 @@ std::vector<int> getOrder() {
     return res;
 }
 
-class IdPopup : public geode::Popup<GJGameLevel*> {
+class IdPopup : public geode::Popup {
 protected:
     GJGameLevel* m_lvl = nullptr;
     geode::TextInput* m_in = nullptr;
-    bool setup(GJGameLevel* l) override {
+    bool init(GJGameLevel* l) {
+        if (!Popup::init(240.f, 145.f)) return false;
         m_lvl = l;
         this->setTitle("ID del Main Level (>22)");
         auto s = m_mainLayer->getContentSize();
@@ -54,12 +55,12 @@ protected:
 public:
     static IdPopup* create(GJGameLevel* l) {
         auto ret = new IdPopup();
-        if (ret && ret->initAnchored(240.f, 145.f, l)) { ret->autorelease(); return ret; }
+        if (ret && ret->init(l)) { ret->autorelease(); return ret; }
         CC_SAFE_DELETE(ret); return nullptr;
     }
 };
 
-class $modify(LevelSelectLayer) {
+class $modify(MyLevelSelectLayer, LevelSelectLayer) {
     bool init(int page) {
         if (!LevelSelectLayer::init(page)) return false;
         auto sc = typeinfo_cast<BoomScrollLayer*>(this->getChildByID("levels-list"));
@@ -81,7 +82,7 @@ class $modify(LevelSelectLayer) {
     }
 };
 
-class $modify(GameLevelManager) {
+class $modify(MyGameLevelManager, GameLevelManager) {
     GJGameLevel* getMainLevel(int id, bool noStr) {
         std::string p = fmt::format("lvl_{}_", id);
         auto m = Mod::get();
@@ -93,7 +94,7 @@ class $modify(GameLevelManager) {
             l->m_audioTrack = m->getSavedValue<int64_t>(p + "song", 0);
             l->m_songID = m->getSavedValue<int64_t>(p + "songID", 0);
             l->m_difficulty = GJDifficulty::Hard;
-            l->m_levelType = GJLevelType::Local;
+            l->m_levelType = GJLevelType::Main;
             if (!noStr) l->m_levelString = m->getSavedValue<std::string>(p + "str", "");
             return l;
         }
@@ -101,13 +102,13 @@ class $modify(GameLevelManager) {
     }
 };
 
-class $modify(EditLevelLayer) {
+class $modify(MyEditLevelLayer, EditLevelLayer) {
     bool init(GJGameLevel* l) {
         if (!EditLevelLayer::init(l)) return false;
         if (auto menu = this->getChildByID("level-actions-menu")) {
             auto spr = CCSprite::createWithSpriteFrameName("GJ_plusBtn_001.png");
             spr->setScale(0.75f);
-            auto btn = CCMenuItemSpriteExtra::create(spr, this, menu_selector(EditLevelLayer::onIdBtn));
+            auto btn = CCMenuItemSpriteExtra::create(spr, this, menu_selector(MyEditLevelLayer::onIdBtn));
             menu->addChild(btn);
             menu->updateLayout();
         }
