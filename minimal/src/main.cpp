@@ -93,6 +93,21 @@ class $modify(MyLevelSelectLayer, LevelSelectLayer) {
         auto ids = getOrder();
         if (!sc || ids.empty()) return true;
 
+        // 1. Limpiar los puntos de pagina viejos
+        if (sc->m_dots) {
+            for (auto* dot : CCArrayExt<CCNode*>(sc->m_dots)) {
+                dot->removeFromParent();
+            }
+            sc->m_dots->removeAllObjects();
+        }
+
+        // 2. Desactivar modo dinamico viejo para evitar que se encimen Stereo Madness y Back on Track
+        if (sc->m_dynamicObjects) {
+            sc->m_dynamicObjects->removeAllObjects();
+            sc->m_dynamic = false;
+        }
+
+        // 3. Crear las paginas limpias en el orden exacto de level-order
         auto pages = CCArray::create();
         for (int id : ids) {
             GJGameLevel* l = nullptr;
@@ -110,8 +125,27 @@ class $modify(MyLevelSelectLayer, LevelSelectLayer) {
         }
 
         if (pages->count() > 0) {
+            // Eliminar los hijos viejos del extendedLayer para que no se stackeen
+            sc->m_extendedLayer->removeAllChildren();
             sc->m_pages->removeAllObjects();
             sc->m_pages->addObjectsFromArray(pages);
+
+            // Recrear los puntitos indicadores para la nueva cantidad total de niveles
+            auto winSize = CCDirector::sharedDirector()->getWinSize();
+            float spacing = 12.f;
+            float totalWidth = (pages->count() - 1) * spacing;
+            float startX = (winSize.width - totalWidth) / 2.f;
+
+            for (unsigned int i = 0; i < pages->count(); ++i) {
+                auto dot = CCSprite::createWithSpriteFrameName("gj_navDotBtn_off_001.png");
+                if (!dot) dot = CCSprite::create("smallDot.png");
+                if (dot) {
+                    dot->setPosition({startX + i * spacing, 16.f});
+                    sc->addChild(dot, 5);
+                    if (sc->m_dots) sc->m_dots->addObject(dot);
+                }
+            }
+
             sc->updatePages();
 
             int target = (page >= 0 && page < static_cast<int>(pages->count())) ? page : 0;
@@ -126,12 +160,9 @@ class $modify(MyLevelSelectLayer, LevelSelectLayer) {
         auto ids = getOrder();
         if (page >= 0 && page < static_cast<int>(ids.size())) {
             int id = ids[page];
-            if (id > 22) {
-                // Color vibrante para niveles custom (evita que quede negro/oscuro)
-                return {40, 125, 255};
-            }
-            if (id == -2) return LevelSelectLayer::colorForPage(22); // The Tower
-            if (id == -1) return LevelSelectLayer::colorForPage(23); // Coming Soon
+            if (id > 22) return {40, 125, 255};
+            if (id == -2) return LevelSelectLayer::colorForPage(22);
+            if (id == -1) return LevelSelectLayer::colorForPage(23);
             if (id >= 1 && id <= 22) return LevelSelectLayer::colorForPage(id - 1);
         }
         return {40, 125, 255};
