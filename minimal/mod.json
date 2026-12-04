@@ -1,8 +1,8 @@
 {
     "geode": "6.0.0",
     "gd": {
-        "win": "2.2091",
-        "android": "2.2091"
+        "android": "*",
+        "win": "*"
     },
     "id": "elgeometryco036.custom-main-levels",
     "name": "Custom Main Levels",
@@ -25,4 +25,3 @@
         }
     }
 }
-
