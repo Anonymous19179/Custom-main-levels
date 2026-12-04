@@ -6,7 +6,7 @@
 	},
 	"id": "elgeometryco036.custom-main-levels",
 	"name": "Custom Main Levels BETA",
-	"version": "v1.1.0",
+	"version": "v1.2.0",
 	"developer": "ElGeometryco036",
 	"description": "Convierte niveles del editor en Main Levels con la ID que elijas.",
 	"dependencies": {
