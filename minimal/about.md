@@ -1,25 +1,26 @@
-# Main Levels personalizados
+# Custom Main Levels
 
-Puedes convertir cualquier nivel que tengas en el Editor en un Main Level oficial en el Menú Principal del juego Geometry Dash.
+You can convert any level you have in the Editor into an official Main Level in the Geometry Dash Main Menu.
 
-Características:
-- Puedes elegir cualquier ID superior a 22 (ejemplo: 23, 24, 100, etcétera)
-- Elegir cantidad de estrellas y dificultad (desde Auto hasta Extreme Demon )
-- Soporta Secret Coins añadidas en el editor.
-- Podemos reordenar todos nuestros Main Levels (incluidos los oficiales, The Tower y nuestros propios niveles ) desde el Mod.
-- Agregar, actualizar o borrar nuestros niveles personalizados con sólo un Botón.
+Features:
+- You can choose any ID higher than 22 (e.g., 23, 24, 100, etc.)
+- Choose the number of stars and difficulty (from Auto to Extreme Demon)
+- Supports Secret Coins added in the editor.
 
-Cómo utilizarlo:
-1.- Abrimos cualquier nivel en la sección "Niveles Creados" (Create).
-2.- Debemos tener guardado dicho nivel al menos una vez desde el Editor (Save and Exit )
-3.- En el menú de acciones de ese nivel presionamos el Botón verde (+)
-4.- Introducimos nuestra ID (Ejemplo: 23 ), cantidad de Estrellas, elegimos la Dificultad con las flechas (< >) y pulsamos guardar.
-5.- Entramos al Menú de Niveles Principales (Play). Deslizamos hasta el final y ¡podremos jugar nuestro nuevo Main Level!
+- You can reorder all your Main Levels (including official ones, The Tower, and your own levels) from within the Mod.
 
-Eliminar un nivel personalizado:
-Abrimos el menú de acciones (+) de cualquier nivel que hayamos creado. Introducimos la ID del nivel que queremos eliminar (ejemplo: 23 ). Presionamos el Botón Rojo "Eliminar".
+- Add, update, or delete your custom levels with just one button.
 
-Nota importante sobre uso de IDs:
-No debemos utilizar IDs entre 3000 y 5999 (por ejemplo: 3001, 5001, etc.), ya que están reservadas internamente por el Juego para The Challenge y The Tower. Esto podría generar algunos problemas visuales en el menú principal. Utilice cualquier ID igual o superior a 23.
+How to use it:
+1. Open any level in the "Created Levels" section.
 
-If you are someone who talks english please translate the description its on spanish, have a good day
+2. You must have saved the level at least once from the Editor (Save and Exit).
+3. In the level's action menu, press the green (+) button.
+4. Enter your ID (Example: 23), the number of stars, choose the difficulty using the arrow keys (< >), and press Save.
+
+5. Go to the Main Levels Menu (Play). Scroll to the bottom, and you can play your new Main Level!
+
+To delete a custom level: Open the action menu (+) of any level you have created. Enter the ID of the level you want to delete (example: 23). Press the red "Delete" button.
+
+Important note regarding ID usage:
+Do not use IDs between 3000 and 5999 (e.g., 3001, 5001, etc.), as these are internally reserved by the game for The Challenge and The Tower. This could cause visual issues in the main menu. Please use any ID equal to or greater than 23.
