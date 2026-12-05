@@ -4,10 +4,10 @@
 		"android": "*",
 		"win": "*"
 	},
-	"id": "elgeometryco036.custom-main-levels",
+	"id": "anonymus19179.custom-main-levels",
 	"name": "Custom Main Levels BETA",
 	"version": "v1.2.0",
-	"developer": "ElGeometryco036",
+	"developer": "Anonymus19179",
 	"description": "Convierte niveles del editor en Main Levels con la ID que elijas.",
 	"dependencies": {
 		"geode.node-ids": ">=1.24.0"
