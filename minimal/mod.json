@@ -5,10 +5,16 @@
 		"win": "*"
 	},
 	"id": "anonymus19179.custom-main-levels",
-	"name": "Custom Main Levels BETA",
-	"version": "v1.2.0",
-	"developer": "Anonymus19179",
+	"name": "Custom Main Levels",
+	"version": "v1.0.0",
+	"developer": "anonymus19179",
 	"description": "Convierte niveles del editor en Main Levels con la ID que elijas.",
+	"tags": [
+		"offline",
+		"interface",
+		"customization",
+		"gameplay"
+	],
 	"dependencies": {
 		"geode.node-ids": ">=1.24.0"
 	},
