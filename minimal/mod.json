@@ -4,10 +4,10 @@
 		"android": "*",
 		"win": "*"
 	},
-	"id": "anonymus19179.custom-main-levels",
+	"id": "anonymous19179.custom-main-levels",
 	"name": "Custom Main Levels",
 	"version": "v1.0.0",
-	"developer": "anonymus19179",
+	"developer": "anonymous19179",
 	"description": "Convert editor levels into Main Levels with the ID of your choice",
 	"tags": [
 		"offline",
