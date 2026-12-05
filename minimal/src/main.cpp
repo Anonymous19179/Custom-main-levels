@@ -136,10 +136,11 @@ protected:
         m_diffLabel->setString(kDifficulties[m_diffIndex].name);
     }
     void onSave(CCObject*) {
-        auto r = geode::utils::numFromString<int>(m_inId->getString());
-        if (!r || r.unwrap() <= 22) {
-            return FLAlertLayer::create("Error", "Usa un numero de ID mayor a 22.", "OK")->show();
+                auto r = geode::utils::numFromString<int>(m_inId->getString());
+        if (!r || r.unwrap() <= 22 || (r.unwrap() >= 3000 && r.unwrap() <= 5999)) {
+            return FLAlertLayer::create("Error", "Usa una ID mayor a 22 (excepto 3000-5999, reservadas por el juego).", "OK")->show();
         }
+
         int id = r.unwrap();
 
         int stars = 5;
